@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ thread.title }}</title>
+</head>
+<body>
+<a href="{% url 'forum:category' slug=slug %}"><<< Back</a>
+{% include 'header.html' %}
+<div>
+    <h2>Add a post!</h2>
+    <form action="{% url 'forum:create_post' slug=slug pk=pk %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add</button>
+    </form>
+</div>
+<hr>
+<div>
+    <h2>{{ thread.title }}</h2>
+</div>
+{% for post in posts %}
+<div>
+    <div>
+        {{ post.created_at }} № {{ post.id }}
+    </div>
+    <div>
+        {{ post.text }}
+    </div>
+</div>
+<hr>
+{% endfor %}
+</body>
+</html>

@@ -19,11 +19,12 @@
 <div>
     <div>
         <h2>{{ thread.title }} </h2>
-        {{ thread.created_at }} № {{ thread.id }}
+        {{ thread.created_at }} № {{ thread.head_post.id }}
     </div>
     <div>
         {{ thread.head_post.text }}
     </div>
+    <a href="{% url 'forum:view_thread' slug=slug pk=thread.id %}"><button type="button">View thread</button></a>
 </div>
 <hr>
 {% empty %}

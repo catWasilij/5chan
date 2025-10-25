@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 from django.views import View
 from django.views.generic import ListView
 
-from forum.forms import ThreadForm
+from forum.forms import ThreadForm, PostForm
 from forum.models import Thread, Post
 from home.models import Rule, Category
 
@@ -37,4 +37,31 @@ class CreateThread(View):
             thread.head_post = post
             thread.save()
             return redirect('forum:category', slug = kwargs['slug'])
+        return HttpResponse('Fuck you')
+
+class ViewThread(ListView):
+    model = Post
+    template_name = 'forum/thread.html'
+    context_object_name = 'posts'
+
+    def get_queryset(self):
+        return Post.objects.filter(thread__pk=self.kwargs['pk'])
+
+    def get_context_data(self):
+        return {
+            'posts': self.get_queryset(),
+            'thread': Thread.objects.get(pk=self.kwargs['pk']),
+            'slug': self.kwargs['slug'],
+            'form': PostForm(),
+            'pk': self.kwargs['pk'],
+        }
+
+class CreatePost(View):
+    def post(self, request, **kwargs):
+        form = PostForm(request.POST)
+        if form.is_valid():
+            post = Post(text=form.cleaned_data['text'])
+            post.thread = Thread.objects.get(pk=kwargs['pk'])
+            post.save()
+            return redirect('forum:view_thread', slug=kwargs['slug'], pk=kwargs['pk'])
         return HttpResponse('Fuck you')
