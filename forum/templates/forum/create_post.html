@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% include 'header.html' %}
+<div>
+    <h3>Thread: <a href="{% url 'forum:view_thread' slug=slug pk=thread.id %}">{{ thread.title }}</a></h3>
+    <h3>Post:</h3>
+    <p>{{ post.render_to_text|linebreaks }}</p>
+</div>
+<h2>Your answer:</h2>
+<form action="{% url 'forum:create_post' slug=slug pk=thread.id %}?post={{ post.id }}" method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add</button>
+</form>
+</body>
+</html>

@@ -21,12 +21,8 @@
 </div>
 {% for post in posts %}
 <div>
-    <div>
-        {{ post.created_at }} № {{ post.id }}
-    </div>
-    <div>
-        {{ post.text }}
-    </div>
+    {{ post.render_to_text|linebreaks }}
+    <a href="{% url 'forum:create_post' slug=slug pk=thread.id %}?post={{ post.id }}"><button>Answer this post</button></a>
 </div>
 <hr>
 {% endfor %}

@@ -57,11 +57,21 @@ class ViewThread(ListView):
         }
 
 class CreatePost(View):
+    def get(self, request, **kwargs):
+        return render(request, 'forum/create_post.html', {
+            'form': PostForm(),
+            'post': Post.objects.get(pk = request.GET['post']),
+            'thread': Thread.objects.get(pk = kwargs['pk']),
+            'slug': kwargs['slug'],
+            'pk': kwargs['pk'],
+        })
     def post(self, request, **kwargs):
         form = PostForm(request.POST)
         if form.is_valid():
             post = Post(text=form.cleaned_data['text'])
             post.thread = Thread.objects.get(pk=kwargs['pk'])
+            if 'post' in request.GET:
+                post.answer_to = Post.objects.get(pk=request.GET['post'])
             post.save()
             return redirect('forum:view_thread', slug=kwargs['slug'], pk=kwargs['pk'])
         return HttpResponse('Fuck you')

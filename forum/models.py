@@ -18,6 +18,19 @@ class Post(models.Model):
     text = models.TextField(blank = False)
     thread = models.ForeignKey('Thread', on_delete=models.CASCADE, related_name = 'posts')
     created_at = models.DateTimeField(auto_now_add=True)
+    answer_to = models.ForeignKey('Post', on_delete=models.CASCADE, related_name = 'answers', null = True)
 
     class Meta:
         ordering = ['created_at']
+
+    def render_to_text(self):
+        result = f'{self.created_at.strftime("%d.%m.%Y %H:%M:%S")}, № {self.id}\n'
+        if self.answer_to:
+            result += f'\n>> {self.answer_to.id}\n\n'
+        result += self.text
+        if self.answers.all().exists():
+            result += '\n\n'
+            for i in self.answers.all():
+                result += f'<< {i.id} '
+            result += '\n\n'
+        return result
