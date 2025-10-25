@@ -24,6 +24,7 @@
         </div>
     </div>
     <a href="{% url 'forum:view_thread' slug=slug pk=thread.id %}"><button type="button">View thread</button></a>
+    {{ thread.posts.count }} posts
 </div>
 <hr>
 {% empty %}

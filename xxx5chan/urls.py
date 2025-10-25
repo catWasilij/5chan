@@ -24,3 +24,7 @@ urlpatterns = [
     path('', Home.as_view(), name = 'index'),
     path('', include('forum.urls', namespace = 'forum:')),
 ]
+
+admin.site.header = '5chan administration'
+admin.site.site_title = '5chan administration'
+admin.site.site_header = '5chan administration'
