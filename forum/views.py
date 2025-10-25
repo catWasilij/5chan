@@ -33,7 +33,8 @@ class CreateThread(View):
             thread.save()
             post = Post(text=form.cleaned_data['text'])
             post.thread = thread
-            post.photo = request.FILES['photo']
+            if 'photo' in request.FILES:
+                post.photo = request.FILES['photo']
             post.save()
             thread.head_post = post
             thread.save()
