@@ -21,7 +21,8 @@ class CategoryThreads(ListView):
         return {
             'form': ThreadForm(),
             'slug': self.kwargs['slug'],
-            'threads': self.get_queryset()
+            'threads': self.get_queryset(),
+            'category': Category.objects.get(slug=self.kwargs['slug'])
         }
 
 class CreateThread(View):
