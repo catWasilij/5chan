@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>5chan</title>
+</head>
+<body>
+<h1>5chan</h1>
+<h3>Here you can say what you want</h3>
+<hr>
+<h2>Rules:</h2>
+<ul>
+    {% for rule in rules %}
+    <li>{{ rule.name }}</li>
+    {% endfor %}
+</ul>
+<hr>
+<h2>Categories:</h2>
+<ul>
+    {% for category in categories %}
+    <li><a href="#">{{ category.name }}</a></li>
+    {% endfor %}
+</ul>
+</body>
+</html>
