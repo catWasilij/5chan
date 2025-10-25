@@ -4,7 +4,8 @@ from forum.models import Thread, Post
 
 
 class ThreadForm(forms.ModelForm):
-    text = forms.CharField(widget=forms.Textarea)
+    text = forms.CharField(widget = forms.Textarea)
+    photo = forms.ImageField(required = False)
 
     class Meta:
         model = Thread
@@ -13,4 +14,4 @@ class ThreadForm(forms.ModelForm):
 class PostForm(forms.ModelForm):
     class Meta:
         model = Post
-        fields = ['text']
+        fields = ['text', 'photo']

@@ -8,7 +8,7 @@
 {% include 'header.html' %}
 <div>
     <h2>Create a thread!</h2>
-    <form action="{% url 'forum:create_thread' slug=slug %}" method="POST">
+    <form action="{% url 'forum:create_thread' slug=slug %}" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Create</button>
@@ -20,6 +20,9 @@
     <div>
         <h2>{{ thread.title }} </h2>
         <div>
+            {% if thread.head_post.photo %}
+            <img src="{{ thread.head_post.photo.url }}" width="200" height="200">
+            {% endif %}
             {{ thread.head_post.render_to_text|linebreaks }}
         </div>
     </div>

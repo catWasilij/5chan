@@ -16,6 +16,7 @@ class Thread(models.Model):
 
 class Post(models.Model):
     text = models.TextField(blank = False)
+    photo = models.ImageField(upload_to='photos', blank = True, null = True)
     thread = models.ForeignKey('Thread', on_delete=models.CASCADE, related_name = 'posts')
     created_at = models.DateTimeField(auto_now_add=True)
     answer_to = models.ForeignKey('Post', on_delete=models.CASCADE, related_name = 'answers', null = True)

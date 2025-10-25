@@ -12,7 +12,7 @@
     <p>{{ post.render_to_text|linebreaks }}</p>
 </div>
 <h2>Your answer:</h2>
-<form action="{% url 'forum:create_post' slug=slug pk=thread.id %}?post={{ post.id }}" method="POST">
+<form action="{% url 'forum:create_post' slug=slug pk=thread.id %}?post={{ post.id }}" method="POST" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Add</button>

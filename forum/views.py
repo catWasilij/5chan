@@ -33,6 +33,7 @@ class CreateThread(View):
             thread.save()
             post = Post(text=form.cleaned_data['text'])
             post.thread = thread
+            post.photo = request.FILES['photo']
             post.save()
             thread.head_post = post
             thread.save()
@@ -72,6 +73,9 @@ class CreatePost(View):
             post.thread = Thread.objects.get(pk=kwargs['pk'])
             if 'post' in request.GET:
                 post.answer_to = Post.objects.get(pk=request.GET['post'])
+            if 'photo' in request.FILES:
+                post.photo = request.FILES['photo']
+            print(form.cleaned_data)
             post.save()
             return redirect('forum:view_thread', slug=kwargs['slug'], pk=kwargs['pk'])
         return HttpResponse('Fuck you')
