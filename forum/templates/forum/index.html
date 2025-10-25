@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% include 'header.html' %}
+<div>
+    <h2>Create a thread!</h2>
+    <form action="{% url 'forum:create_thread' slug=slug %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create</button>
+    </form>
+</div>
+<hr>
+{% for thread in threads %}
+<div>
+    <div>
+        <h2>{{ thread.title }} </h2>
+        {{ thread.created_at }} № {{ thread.id }}
+    </div>
+    <div>
+        {{ thread.head_post.text }}
+    </div>
+</div>
+<hr>
+{% empty %}
+No threads in this category still.
+{% endfor %}
+</body>
+</html>
